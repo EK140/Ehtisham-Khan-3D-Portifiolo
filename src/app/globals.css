@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+:root {
+  color-scheme: dark;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-accent: 'Cormorant Garamond', serif;
+}
+
+html { background: #080808; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { overflow-x: hidden; min-height: 100svh; }
+::selection { background: #E50F2D; color: #080808; }
+:focus-visible { outline: 2px solid #FF1F42; outline-offset: 3px; }
+
+.has-cursor, .has-cursor * { cursor: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* =========================================
+   EK ENERGY PORTAL
+========================================= */
+
+
+
+/* Outer atmospheric glow */
+
+.portal-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251,0,40, 0.13) 0%,
+    rgba(251,0,40, 0.07) 35%,
+    transparent 70%
+  );
+  filter: blur(35px);
+  opacity: 0.7;
+  transition:
+    opacity 0.7s ease,
+    filter 0.7s ease,
+    transform 0.7s ease;
+}
+
+/* Portal center */
+
+.portal-core {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251,0,40, 0.07),
+    rgba(251,0,40, 0.025) 45%,
+    transparent 72%
+  );
+  border: 1px solid rgba(255,29,65, 0.12);
+  box-shadow:
+    0 0 35px rgba(237,0,38, 0.08),
+    inset 0 0 35px rgba(237,0,39, 0.06);
+  transition:
+    box-shadow 0.7s ease,
+    border-color 0.7s ease,
+    transform 0.7s ease;
+}
+
+/* Portal rings */
+
+.portal-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  will-change: transform, filter;
+  transition: filter 0.5s ease;
+}
+
+/* Ring one */
+
+.portal-ring-one {
+  inset: 8%;
+  border-color: rgba(255,15,53, 0.32);
+  border-top-color: rgba(255,19,58, 0.9);
+  border-right-color: rgba(255,19,58, 0.12);
+  box-shadow:
+    0 0 12px rgba(237,0,38, 0.12),
+    inset 0 0 12px rgba(237,0,38, 0.04);
+  animation: portalRotate 18s linear infinite;
+}
+
+/* Ring two */
+
+.portal-ring-two {
+  inset: 17%;
+  border-color: rgba(180, 180, 180, 0.12);
+  border-left-color: rgba(255,10,49, 0.85);
+  border-bottom-color: rgba(255,10,49, 0.3);
+  border-style: dashed;
+  animation: portalRotateReverse 26s linear infinite;
+}
+
+/* Ring three */
+
+.portal-ring-three {
+  inset: 25%;
+  border-color: rgba(255,15,53, 0.1);
+  border-top-color: rgba(255,33,70, 0.75);
+  border-bottom-color: rgba(255,33,70, 0.5);
+  box-shadow: 0 0 18px rgba(237,0,38, 0.08);
+  animation: portalRotate 12s linear infinite;
+}
+
+/* =========================================
+   SCANNING ACTIVE STATE
+========================================= */
+
+.energy-portal.scanning {
+  opacity: 1;
+}
+
+.energy-portal.scanning .portal-ring {
+  filter:
+    brightness(1.8)
+    drop-shadow(0 0 8px rgba(251,0,40, 0.8));
+
+  animation:
+    portalRotate 5s linear infinite,
+    portalScanGlow 1.2s ease-in-out infinite;
+}
+
+.energy-portal.scanning .portal-ring-two {
+  animation:
+    portalRotateReverse 7s linear infinite,
+    portalScanGlow 1.2s ease-in-out infinite;
+}
+
+.energy-portal.scanning .portal-core {
+  border-color: rgba(255,19,58, 0.5);
+  box-shadow:
+    0 0 35px rgba(237,0,38, 0.55),
+    0 0 85px rgba(237,0,38, 0.2),
+    inset 0 0 45px rgba(237,0,39, 0.25);
+  transform: scale(1.06);
+}
+
+.energy-portal.scanning .portal-glow {
+  opacity: 1;
+  filter: blur(48px);
+  transform: scale(1.15);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes portalRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portalRotateReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes portalScanGlow {
+  0%, 100% {
+    filter: brightness(1.1)
+      drop-shadow(0 0 5px rgba(251,0,40, 0.3));
+  }
+
+  50% {
+    filter: brightness(2.4)
+      drop-shadow(0 0 18px rgba(251,0,40, 0.9));
+  }
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.dust-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FF193F;
+  box-shadow: 0 0 9px rgba(255,1,41, 0.8);
+  animation: dustFloat 9s ease-in-out infinite;
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translate3d(12px, -25px, 0);
+    opacity: 0.8;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .energy-portal {
+    width: 95vw;
+    opacity: 0.5;
+  }
+
+  .portal-ring-one {
+    inset: 12%;
+  }
+
+  .portal-ring-two {
+    inset: 20%;
+  }
+
+  .portal-ring-three {
+    inset: 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-ring,
+  .dust-particle {
+    animation-duration: 30s;
+  }
+}
+
+/* =====================================
+   EK CINEMATIC LOADER EFFECTS
+===================================== */
+
+@keyframes ekAmbientSweep {
+  0% {
+    left: -45%;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  65% {
+    opacity: 0.35;
+  }
+
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* Floating cinematic dust */
+
+.dust-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #FF193F;
+  box-shadow: 0 0 9px rgba(255,1,41, 0.8);
+  animation: dustFloat 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translate3d(12px, -25px, 0);
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dust-particle {
+    animation: none;
+  }
+}
